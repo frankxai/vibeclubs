@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Footer } from '@/components/footer'
 import { Nav } from '@/components/nav'
 import { RitualProof } from '@/components/ritual-proof'
+import { RitualTimeline } from '@/components/ritual-timeline'
 import { LinkButton } from '@/components/ui'
 
 export const metadata: Metadata = {
@@ -88,6 +89,7 @@ export default function Page() {
                   LOCAL
                 </span>
               </div>
+              <RitualTimeline stages={flow.map(([number, title]) => ({ number, title }))} />
               <ol className="mt-3">
                 {flow.map(([number, title, body]) => (
                   <li
