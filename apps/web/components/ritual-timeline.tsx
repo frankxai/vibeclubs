@@ -1,65 +1,97 @@
 /**
  * The ritual as one timeline, drawn from the page's own five-step `flow`.
  *
- * Two stages carry a mark because the product says they do: stage four is the
- * ship checkpoint, stage five is the recap card. Everything else is the line and
- * the stage label the list below already prints.
+ * Two stages carry a mark because the product says they do: the ship checkpoint
+ * and the recap card. The marks are keyed to the stage numbers, not to a
+ * position, so reordering the flow cannot move them to the wrong stage.
  *
- * aria-hidden: the ordered list beside it is the text equivalent, with the same
- * numbers, titles and descriptions.
+ * aria-hidden: the ordered list beside it prints the same numbers, titles and
+ * descriptions, including the ship and recap wording.
  */
 export type RitualStage = {
   number: string;
   title: string;
 };
 
+const SHIP = "04";
+const RECAP = "05";
+
 export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
   const W = 720;
-  const H = 64;
-  const left = 16;
-  const right = W - 16;
+  const H = 74;
+  const pad = 44;
+  const left = pad;
+  const right = W - pad;
   const gap = stages.length > 1 ? (right - left) / (stages.length - 1) : 0;
-  const y = 22;
+  const y = 26;
+  const last = stages.length - 1;
 
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className="ritual-timeline mt-4 hidden w-full md:block"
+      className="ritual-timeline mt-5 hidden w-full md:block"
       role="presentation"
       aria-hidden="true"
       focusable="false"
       data-ritual-timeline={stages.length}
     >
-      <path d={`M${left} ${y}H${right}`} stroke="currentColor" strokeOpacity="0.22" strokeWidth="1" />
+      <path d={`M${left} ${y}H${right}`} stroke="currentColor" strokeOpacity="0.28" strokeWidth="1" />
       {stages.map((stage, i) => {
         const cx = left + i * gap;
-        const isShip = i === stages.length - 2;
-        const isRecap = i === stages.length - 1;
+        const isShip = stage.number === SHIP;
+        const isRecap = stage.number === RECAP;
+        const anchor = i === 0 ? "start" : i === last ? "end" : "middle";
         return (
           <g key={stage.number}>
             {isShip ? (
-              <path
-                d={`M${cx - 5} ${y - 16}v12M${cx - 5} ${y - 16}h9l-3 3 3 3h-9`}
-                stroke="currentColor"
-                strokeWidth="1.4"
-                fill="none"
-                className="text-amber-300"
-                opacity="0.9"
-              />
+              <>
+                <path
+                  d={`M${cx - 5} ${y - 18}v13M${cx - 5} ${y - 18}h9l-3 3 3 3h-9`}
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  fill="none"
+                  className="text-amber-300"
+                />
+                <text
+                  x={cx}
+                  y="6"
+                  textAnchor="middle"
+                  fill="currentColor"
+                  fillOpacity="0.72"
+                  fontSize="8"
+                  fontFamily="ui-monospace, Consolas, monospace"
+                  letterSpacing="0.12em"
+                >
+                  SHIP
+                </text>
+              </>
             ) : null}
             {isRecap ? (
-              <rect
-                x={cx - 6}
-                y={y - 18}
-                width="12"
-                height="9"
-                rx="1.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                fill="none"
-                className="text-amber-300"
-                opacity="0.9"
-              />
+              <>
+                <rect
+                  x={cx - 6}
+                  y={y - 20}
+                  width="12"
+                  height="9"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  fill="none"
+                  className="text-amber-300"
+                />
+                <text
+                  x={cx}
+                  y="6"
+                  textAnchor="middle"
+                  fill="currentColor"
+                  fillOpacity="0.72"
+                  fontSize="8"
+                  fontFamily="ui-monospace, Consolas, monospace"
+                  letterSpacing="0.12em"
+                >
+                  RECAP
+                </text>
+              </>
             ) : null}
             <circle
               cx={cx}
@@ -72,23 +104,23 @@ export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
             />
             <text
               x={cx}
-              y={H - 14}
-              textAnchor="middle"
+              y={H - 20}
+              textAnchor={anchor}
               fill="currentColor"
-              fillOpacity="0.5"
-              fontSize="9"
+              fillOpacity="0.72"
+              fontSize="10"
               fontFamily="ui-monospace, Consolas, monospace"
-              letterSpacing="0.14em"
+              letterSpacing="0.12em"
             >
               {stage.number}
             </text>
             <text
               x={cx}
-              y={H - 2}
-              textAnchor="middle"
+              y={H - 6}
+              textAnchor={anchor}
               fill="currentColor"
-              fillOpacity="0.78"
-              fontSize="10.5"
+              fillOpacity="0.9"
+              fontSize="12"
               fontFamily="ui-sans-serif, system-ui, sans-serif"
             >
               {stage.title}
