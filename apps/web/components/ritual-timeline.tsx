@@ -9,22 +9,22 @@
  * descriptions, including the ship and recap wording.
  */
 export type RitualStage = {
-  number: string;
-  title: string;
-};
+  number: string
+  title: string
+}
 
-const SHIP = "04";
-const RECAP = "05";
+const SHIP = '04'
+const RECAP = '05'
 
 export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
-  const W = 720;
-  const H = 74;
-  const pad = 44;
-  const left = pad;
-  const right = W - pad;
-  const gap = stages.length > 1 ? (right - left) / (stages.length - 1) : 0;
-  const y = 26;
-  const last = stages.length - 1;
+  const W = 720
+  const H = 74
+  const pad = 44
+  const left = pad
+  const right = W - pad
+  const gap = stages.length > 1 ? (right - left) / (stages.length - 1) : 0
+  const y = 26
+  const last = stages.length - 1
 
   return (
     <svg
@@ -35,12 +35,17 @@ export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
       focusable="false"
       data-ritual-timeline={stages.length}
     >
-      <path d={`M${left} ${y}H${right}`} stroke="currentColor" strokeOpacity="0.28" strokeWidth="1" />
+      <path
+        d={`M${left} ${y}H${right}`}
+        stroke="currentColor"
+        strokeOpacity="0.28"
+        strokeWidth="1"
+      />
       {stages.map((stage, i) => {
-        const cx = left + i * gap;
-        const isShip = stage.number === SHIP;
-        const isRecap = stage.number === RECAP;
-        const anchor = i === 0 ? "start" : i === last ? "end" : "middle";
+        const cx = left + i * gap
+        const isShip = stage.number === SHIP
+        const isRecap = stage.number === RECAP
+        const anchor = i === 0 ? 'start' : i === last ? 'end' : 'middle'
         return (
           <g key={stage.number}>
             {isShip ? (
@@ -97,7 +102,7 @@ export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
               cx={cx}
               cy={y}
               r={isRecap || isShip ? 3.4 : 2.6}
-              fill={isRecap || isShip ? "currentColor" : "none"}
+              fill={isRecap || isShip ? 'currentColor' : 'none'}
               stroke="currentColor"
               strokeWidth="1.2"
               strokeOpacity={0.8}
@@ -126,8 +131,8 @@ export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
               {stage.title}
             </text>
           </g>
-        );
+        )
       })}
     </svg>
-  );
+  )
 }
