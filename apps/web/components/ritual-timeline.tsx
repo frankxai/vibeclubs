@@ -45,7 +45,7 @@ export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
         const cx = left + i * gap
         const isShip = stage.number === SHIP
         const isRecap = stage.number === RECAP
-        const anchor = i === 0 ? 'start' : i === last ? 'end' : 'middle'
+        const labelAlignment = i === 0 ? 'start' : i === last ? 'end' : 'middle'
         return (
           <g key={stage.number}>
             {isShip ? (
@@ -110,7 +110,7 @@ export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
             <text
               x={cx}
               y={H - 20}
-              textAnchor={anchor}
+              textAnchor={labelAlignment}
               fill="currentColor"
               fillOpacity="0.72"
               fontSize="10"
@@ -122,7 +122,7 @@ export function RitualTimeline({ stages }: { stages: readonly RitualStage[] }) {
             <text
               x={cx}
               y={H - 6}
-              textAnchor={anchor}
+              textAnchor={labelAlignment}
               fill="currentColor"
               fillOpacity="0.9"
               fontSize="12"
