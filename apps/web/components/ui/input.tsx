@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn'
 
 const base =
   'w-full bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-3 ' +
-  'text-white placeholder:text-white/30 ' +
+  'text-white placeholder:text-text-secondary ' +
   'focus:outline-none focus:border-amber-400/50 ' +
   'transition-colors text-sm'
 
@@ -33,7 +33,7 @@ export function Field({ label, hint, htmlFor, children, error }: FieldProps) {
     <label htmlFor={htmlFor} className="block">
       <div className="text-sm font-medium mb-1.5">{label}</div>
       {children}
-      {hint && !error && <div className="text-xs text-white/40 mt-1.5">{hint}</div>}
+      {hint && !error && <div className="text-xs text-text-secondary mt-1.5">{hint}</div>}
       {error && <div className="text-xs text-red-300 mt-1.5">{error}</div>}
     </label>
   )

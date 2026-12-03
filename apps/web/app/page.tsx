@@ -71,7 +71,7 @@ export default function Page() {
                 Read the source ↗
               </LinkButton>
             </div>
-            <p className="mt-5 text-sm text-white/42">
+            <p className="mt-5 text-sm text-text-secondary">
               No account. No upload. The proof runs in this tab.
             </p>
           </div>
@@ -182,7 +182,7 @@ export default function Page() {
               Prepare your host pack
             </LinkButton>
           </div>
-          <p className="mt-5 text-xs text-white/38">
+          <p className="mt-5 text-xs text-text-secondary">
             Free to prepare. No account needed. Host with your own tools.
           </p>
         </div>
