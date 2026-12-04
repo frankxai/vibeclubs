@@ -111,3 +111,136 @@ export function buildPack(draft: BuildDraft) {
   const markdown = `# ${draft.name}\n\nA vibeclub: a small crew, a shared clock, and something real to show.\n\n## Crew invite\n${invite}\n\n## Host agenda\n${agenda.map((phase) => `${phase.start}–${phase.end} min | ${phase.name}: ${phase.detail}`).join('\n')}\n\n## Build brief\n${brief}\n\n${['coding', 'agents', 'design'].includes(draft.track) ? `## v0 prompt\n${v0}\n\n` : ''}## Recap prompt\n${recap}\n\n## When plans change\nNobody arrives: complete a solo block; do not invent attendance.\nLate arrival: share the current phase without restarting.\nCall fails: use the agreed fallback and continue locally.\nUnfinished: record what changed and one next action.\n\nMade with https://vibeclubs.ai/start\n`
   return { track, agenda, invite, brief, v0, recap, markdown }
 }
+
+export type HostPack = ReturnType<typeof buildPack>
+
+export function getPackFilename(
+  draft: Pick<BuildDraft, 'name'>,
+  suffix: string,
+  ext: string,
+): string {
+  const slug =
+    draft.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'vibeclub'
+  const cleanExt = ext.replace(/^\./, '')
+  return suffix ? `${slug}-${suffix}.${cleanExt}` : `${slug}.${cleanExt}`
+}
+
+export function buildSessionMarkdown(
+  draft: BuildDraft,
+  pack: HostPack = buildPack(draft),
+): string {
+  const whenLine = draft.when.trim() || 'Agree a time + timezone with the crew'
+  const scheduleRows = pack.agenda
+    .map(
+      (phase) =>
+        `| ${phase.start}–${phase.end} min | ${phase.name} | ${phase.detail} |`,
+    )
+    .join('\n')
+
+  return [
+    `# ${draft.name} — Host Runsheet`,
+    '',
+    `- **Track:** ${pack.track.label} (${pack.track.verb})`,
+    `- **Duration:** ${draft.duration} minutes`,
+    `- **Crew cap:** up to ${draft.crew} people`,
+    `- **Location:** ${draft.place}`,
+    `- **When:** ${whenLine}`,
+    `- **Soundtrack:** ${draft.soundtrack}`,
+    `- **Intended finish:** ${draft.outcome}`,
+    `- **Proof target:** ${pack.track.proof}`,
+    '',
+    '## Timed Schedule',
+    '',
+    '| Window | Phase | Host cue |',
+    '|---|---|---|',
+    scheduleRows,
+    '',
+    '## Host Checklist',
+    '',
+    '- [ ] Confirm each person has named a reachable finish before starting the timer.',
+    '- [ ] Keep help opt-in during the lock-in block.',
+    '- [ ] Protect the midpoint reset so the crew steps away.',
+    '- [ ] Close with one artifact, lesson, or next action per person (sharing is always opt-in).',
+    '',
+    '## Recap Notes',
+    '',
+    pack.recap,
+    '',
+    'Generated via https://vibeclubs.ai/start',
+    '',
+  ].join('\n')
+}
+
+function escapeIcsText(value: string): string {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+}
+
+function formatIcsUtc(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return (
+    String(date.getUTCFullYear()) +
+    pad(date.getUTCMonth() + 1) +
+    pad(date.getUTCDate()) +
+    'T' +
+    pad(date.getUTCHours()) +
+    pad(date.getUTCMinutes()) +
+    pad(date.getUTCSeconds()) +
+    'Z'
+  )
+}
+
+export function buildSessionIcs(
+  draft: BuildDraft,
+  pack: HostPack = buildPack(draft),
+  startDate: Date = new Date(),
+): string {
+  const start = Number.isNaN(startDate.getTime()) ? new Date() : startDate
+  const end = new Date(start.getTime() + draft.duration * 60_000)
+  const dtStamp = formatIcsUtc(start)
+  const dtStart = formatIcsUtc(start)
+  const dtEnd = formatIcsUtc(end)
+  const slug = getPackFilename(draft, '', 'ics').replace(/\.ics$/, '')
+  const agendaLines = pack.agenda
+    .map((phase) => `${phase.start}-${phase.end} min: ${phase.name} - ${phase.detail}`)
+    .join('\n')
+
+  const description = [
+    `Intended finish: ${draft.outcome}`,
+    `Track: ${pack.track.label} | Crew cap: up to ${draft.crew} | Soundtrack: ${draft.soundtrack}`,
+    draft.when.trim() ? `Proposed time: ${draft.when.trim()}` : '',
+    '',
+    'Agenda:',
+    agendaLines,
+    '',
+    'Bring your own tools. Prepared with https://vibeclubs.ai/start',
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//VibeClubs//Host Pack//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${slug}-${dtStart}@vibeclubs.ai`,
+    `DTSTAMP:${dtStamp}`,
+    `DTSTART:${dtStart}`,
+    `DTEND:${dtEnd}`,
+    `SUMMARY:${escapeIcsText(`${draft.name} (Vibeclub · ${draft.duration}m)`)}`,
+    `LOCATION:${escapeIcsText(draft.place)}`,
+    `DESCRIPTION:${escapeIcsText(description)}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ]
+
+  return lines.join('\r\n') + '\r\n'
+}
