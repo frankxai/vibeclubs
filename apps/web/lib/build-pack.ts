@@ -128,16 +128,10 @@ export function getPackFilename(
   return suffix ? `${slug}-${suffix}.${cleanExt}` : `${slug}.${cleanExt}`
 }
 
-export function buildSessionMarkdown(
-  draft: BuildDraft,
-  pack: HostPack = buildPack(draft),
-): string {
+export function buildSessionMarkdown(draft: BuildDraft, pack: HostPack = buildPack(draft)): string {
   const whenLine = draft.when.trim() || 'Agree a time + timezone with the crew'
   const scheduleRows = pack.agenda
-    .map(
-      (phase) =>
-        `| ${phase.start}–${phase.end} min | ${phase.name} | ${phase.detail} |`,
-    )
+    .map((phase) => `| ${phase.start}–${phase.end} min | ${phase.name} | ${phase.detail} |`)
     .join('\n')
 
   return [
