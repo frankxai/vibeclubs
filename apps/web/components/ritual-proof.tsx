@@ -98,7 +98,7 @@ export function RitualProof() {
             key={item}
             aria-current={item === stage ? 'step' : undefined}
             className={`border-white/8 px-5 py-4 md:border-r md:last:border-0 ${
-              index <= stageIndex ? 'bg-amber-300/[0.06] text-amber-200' : 'text-white/32'
+              index <= stageIndex ? 'bg-amber-300/[0.06] text-amber-200' : 'text-text-secondary'
             }`}
           >
             <span className="mr-2 font-mono text-[10px]">0{index + 1}</span>
@@ -109,7 +109,7 @@ export function RitualProof() {
 
       <div className="grid min-h-[520px] lg:grid-cols-[.9fr_1.1fr]">
         <div className="border-b border-white/8 p-7 lg:border-b-0 lg:border-r lg:p-10">
-          <p className="font-mono text-[11px] uppercase tracking-[.18em] text-white/38">
+          <p className="font-mono text-[11px] uppercase tracking-[.18em] text-text-secondary">
             Local proof · no data sent
           </p>
           <h3 className="mt-4 text-3xl font-semibold tracking-[-0.035em]">
@@ -131,7 +131,7 @@ export function RitualProof() {
           </p>
 
           <div className="mt-9 rounded-2xl border border-white/8 bg-black/20 p-5">
-            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-white/35">
+            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-text-secondary">
               Full sprint choreography
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -181,7 +181,7 @@ export function RitualProof() {
 
             {stage === 'join' && (
               <div>
-                <p className="text-sm text-white/45">Local invite</p>
+                <p className="text-sm text-text-secondary">Local invite</p>
                 <div className="mt-2 rounded-2xl border border-white/10 bg-black/25 p-4 font-mono text-sm text-amber-200 break-all">
                   {invite}
                 </div>
@@ -189,12 +189,12 @@ export function RitualProof() {
                   <div className="rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.04] p-5">
                     <span className="block h-2 w-2 rounded-full bg-emerald-300" />
                     <p className="mt-3 font-medium">Host ready</p>
-                    <p className="mt-1 text-sm text-white/42">This browser</p>
+                    <p className="mt-1 text-sm text-text-secondary">This browser</p>
                   </div>
                   <div className="rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.04] p-5">
                     <span className="block h-2 w-2 rounded-full bg-emerald-300" />
                     <p className="mt-3 font-medium">Crew joined</p>
-                    <p className="mt-1 text-sm text-white/42">Local proof mate</p>
+                    <p className="mt-1 text-sm text-text-secondary">Local proof mate</p>
                   </div>
                 </div>
                 <Button className="mt-7" size="lg" onClick={startProof}>

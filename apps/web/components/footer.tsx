@@ -31,13 +31,13 @@ export function Footer() {
           <A href="https://arcanea.ai">Arcanea</A>
         </Col>
       </div>
-      <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between gap-3 text-xs text-white/40">
+      <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between gap-3 text-xs text-text-secondary">
         <div>© 2026 · MIT · Built with lofi at 2am</div>
         <div className="font-mono">
-          <Link href="/privacy" className="hover:text-white/70 mr-4">
+          <Link href="/privacy" className="hover:text-white mr-4">
             privacy
           </Link>
-          <Link href="/terms" className="hover:text-white/70">
+          <Link href="/terms" className="hover:text-white">
             terms
           </Link>
         </div>
