@@ -5,10 +5,12 @@ import { useSearchParams } from 'next/navigation'
 import * as Tabs from '@radix-ui/react-tabs'
 import {
   ArrowUpRight,
+  Calendar,
   Check,
   Code2,
   Copy,
   Download,
+  FileText,
   Headphones,
   PenLine,
   Shapes,
@@ -23,6 +25,9 @@ import {
   DEFAULT_DRAFT,
   TRACKS,
   buildPack,
+  buildSessionIcs,
+  buildSessionMarkdown,
+  getPackFilename,
   type BuildDraft,
 } from '@/lib/build-pack'
 import { findTemplate } from '@/lib/club-templates'
@@ -186,22 +191,42 @@ export function BuildStudio({ aiAvailable = false }: { aiAvailable?: boolean }) 
     setNotice('Started a fresh draft.')
   }
 
-  function download() {
+  function triggerDownload(content: string, mime: string, filename: string, message: string) {
     if (!valid) return
-    const url = URL.createObjectURL(
-      new Blob([pack.markdown], { type: 'text/markdown;charset=utf-8' }),
-    )
+    const url = URL.createObjectURL(new Blob([content], { type: mime }))
     const link = document.createElement('a')
     link.href = url
-    link.download = `${
-      draft.name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'vibeclub'
-    }-host-pack.md`
+    link.download = filename
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setNotice('Host pack downloaded. Share it when you are ready.')
+    setNotice(message)
+  }
+
+  function download() {
+    triggerDownload(
+      pack.markdown,
+      'text/markdown;charset=utf-8',
+      getPackFilename(draft, 'host-pack', 'md'),
+      'Host pack downloaded. Share it when you are ready.',
+    )
+  }
+
+  function downloadRunsheet() {
+    triggerDownload(
+      buildSessionMarkdown(draft, pack),
+      'text/markdown;charset=utf-8',
+      getPackFilename(draft, 'runsheet', 'md'),
+      'Host runsheet downloaded. Keep it beside your timer.',
+    )
+  }
+
+  function downloadIcs() {
+    triggerDownload(
+      buildSessionIcs(draft, pack),
+      'text/calendar;charset=utf-8',
+      getPackFilename(draft, '', 'ics'),
+      'Calendar invite (.ics) downloaded. Adjust the date in your calendar before sending.',
+    )
   }
 
   return (
@@ -536,6 +561,21 @@ export function BuildStudio({ aiAvailable = false }: { aiAvailable?: boolean }) 
               <Download size={18} aria-hidden="true" />
               Download host pack
             </Button>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <Button variant="outline" full onClick={downloadIcs} disabled={!valid || refining}>
+                <Calendar size={16} aria-hidden="true" />
+                Download .ics invite
+              </Button>
+              <Button
+                variant="outline"
+                full
+                onClick={downloadRunsheet}
+                disabled={!valid || refining}
+              >
+                <FileText size={16} aria-hidden="true" />
+                Download runsheet (.md)
+              </Button>
+            </div>
             <Button
               variant="ghost"
               full
