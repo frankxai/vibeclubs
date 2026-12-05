@@ -15,7 +15,11 @@ export default function Terms() {
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-8">Simple terms.</h1>
           <Prose>
             <p>
-              Frank Riemer, proprietor of Starlight Intelligence, operates the hosted service under the trade name VibeClubs. The <a href="https://github.com/frankxai/vibeclubs/blob/main/LICENSE">MIT license</a> applies to the repository material it covers. The hosted service, branding, and third-party media have separate terms or rights.
+              Frank Riemer, proprietor of Starlight Intelligence, operates the hosted service under
+              the trade name VibeClubs. The{' '}
+              <a href="https://github.com/frankxai/vibeclubs/blob/main/LICENSE">MIT license</a>{' '}
+              applies to the repository material it covers. The hosted service, branding, and
+              third-party media have separate terms or rights.
             </p>
             <h2>Your content</h2>
             <p>
@@ -37,7 +41,9 @@ export default function Terms() {
             </p>
             <h2>Liability</h2>
             <p>
-              The hosted service is provided as available. You retain any mandatory consumer rights. For help with the hosted service, <a href="mailto:frank@frankx.ai?subject=VibeClubs%20support">Customer support</a>.
+              The hosted service is provided as available. You retain any mandatory consumer rights.
+              For help with the hosted service,{' '}
+              <a href="mailto:frank@frankx.ai?subject=VibeClubs%20support">Customer support</a>.
             </p>
             <p className="text-white/40 text-xs mt-8">Last updated 2026-07-24.</p>
           </Prose>

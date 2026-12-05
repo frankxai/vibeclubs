@@ -16,7 +16,14 @@ export default function Privacy() {
             What the ritual can see.
           </h1>
           <Prose>
-            <p>Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam, trading as VibeClubs, is the controller for the personal data this notice covers. <a href="https://www.frankx.ai/legal/imprint">Business registration and contact details</a>.</p>
+            <p>
+              Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam,
+              trading as VibeClubs, is the controller for the personal data this notice covers.{' '}
+              <a href="https://www.frankx.ai/legal/imprint">
+                Business registration and contact details
+              </a>
+              .
+            </p>
             <p>
               <strong>The local proof on the homepage sends nothing to Vibeclubs.</strong> Its
               invite, timer, ship note, recap text, and SVG card stay in your browser tab. Reloading
@@ -71,7 +78,17 @@ export default function Privacy() {
             </p>
             <h2>Your choices</h2>
             <p>
-              For privacy requests, <a href="mailto:frank@frankx.ai?subject=VibeClubs%20privacy%20request">email Frank Riemer</a>. You can request access, correction, erasure, restriction or portability where applicable, object to processing, or withdraw consent. You may lodge a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/">Dutch Data Protection Authority</a>.
+              For privacy requests,{' '}
+              <a href="mailto:frank@frankx.ai?subject=VibeClubs%20privacy%20request">
+                email Frank Riemer
+              </a>
+              . You can request access, correction, erasure, restriction or portability where
+              applicable, object to processing, or withdraw consent. You may lodge a complaint with
+              the{' '}
+              <a href="https://www.autoriteitpersoonsgegevens.nl/">
+                Dutch Data Protection Authority
+              </a>
+              .
             </p>
             <h2>Analytics boundary</h2>
             <p>
