@@ -50,7 +50,7 @@ describe('hosted participant privacy contract', () => {
 
     expect(privacy).toMatch(/no automatic expiry/i)
     expect(privacy).toMatch(/no self-service\s+delete\s+control/i)
-    expect(privacy).toContain('mailto:open@vibeclubs.ai')
+    expect(privacy).toContain('mailto:frank@frankx.ai?subject=VibeClubs%20privacy%20request')
     expect(privacy).not.toMatch(/within seven days|account holder deletes it/i)
     expect(schema).toMatch(
       /user_id uuid not null references public\.users\(id\) on delete cascade/i,

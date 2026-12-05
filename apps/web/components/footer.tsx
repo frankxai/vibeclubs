@@ -11,7 +11,7 @@ export function Footer() {
             Vibeclubs
           </div>
           <p className="text-white/50 leading-relaxed">
-            Host a vibeclub. Lock in with your crew. Ship the thing. Open source, MIT, forever.
+            Host a vibeclub. Lock in with your crew. Ship the thing.
           </p>
         </div>
         <Col title="Product">
@@ -32,7 +32,7 @@ export function Footer() {
         </Col>
       </div>
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between gap-3 text-xs text-text-secondary">
-        <div>© 2026 · MIT · Built with lofi at 2am</div>
+        <div>© 2026 Frank Riemer · Starlight Intelligence</div>
         <div className="font-mono">
           <Link href="/privacy" className="hover:text-white mr-4">
             privacy
@@ -40,6 +40,12 @@ export function Footer() {
           <Link href="/terms" className="hover:text-white">
             terms
           </Link>
+          <a
+            href="mailto:frank@frankx.ai?subject=VibeClubs%20support"
+            className="hover:text-white ml-4"
+          >
+            Support
+          </a>
         </div>
       </div>
     </footer>
