@@ -1,0 +1,74 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vibeclubs.ai/#organization",
+      "name": "Starlight Intelligence Systems",
+      "alternateName": "Vibeclubs",
+      "url": "https://vibeclubs.ai",
+      "description": "A focused-work ritual for small crews: host anywhere, run a shared timer, mark what shipped, and keep a recap card.",
+      "founder": {
+        "@type": "Person",
+        "name": "Frank Riemer"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Amsterdam, NL"
+      },
+      "email": "frank@frankx.ai",
+      "sameAs": [
+        "https://github.com/frankxai",
+        "https://www.linkedin.com/in/frankxai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vibeclubs.ai/#website",
+      "url": "https://vibeclubs.ai",
+      "name": "Vibeclubs",
+      "description": "A focused-work ritual for small crews: host anywhere, run a shared timer, mark what shipped, and keep a recap card.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://vibeclubs.ai/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vibeclubs.ai/#product",
+      "name": "Vibeclubs",
+      "description": "Vibeclubs is a focused-work ritual for crews who make things. A host runs a shared timer, participants mark what actually shipped, and the session closes with a recap card that records it.",
+      "applicationCategory": "focus ritual software",
+      "operatingSystem": "Web",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Small crews, two to eight people, who already meet to build and want the session to end with a shipped artefact."
+      },
+      "brand": {
+        "@id": "https://vibeclubs.ai/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vibeclubs.ai/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Vibeclubs cost anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no paid tier; the ritual is free to run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a recap card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The artefact a session leaves behind: who was there, what was marked shipped, and the session length."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -47,6 +47,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <link rel="alternate" type="text/plain" href="https://vibeclubs.ai/llms.txt" title="llms.txt" />
+        <link rel="ai-catalog" href="https://vibeclubs.ai/.well-known/ai-catalog.json" />
+      </head>
       <body className="bg-[#0a0a0f] text-white antialiased">
         <TooltipProvider delayDuration={200} skipDelayDuration={300}>
           {children}
