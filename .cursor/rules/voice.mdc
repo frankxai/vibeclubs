@@ -1,0 +1,13 @@
+---
+description: Vibeclubs voice for user-facing copy
+globs:
+  - "apps/web/**/*.tsx"
+  - "apps/web/**/*.mdx"
+  - "content/**"
+alwaysApply: false
+---
+
+Before writing or reviewing user-facing copy, load `.claude/skills/voice/SKILL.md`
+and follow it. The canonical voice rules live in `VISION.md`,
+`ADR-003-VOICE-SYSTEM.md` and that skill. Run `node scripts/voice-audit.mjs`
+before you push copy changes.
