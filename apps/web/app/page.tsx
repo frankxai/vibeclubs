@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Footer } from '@/components/footer'
 import { Nav } from '@/components/nav'
+import { AxAnswerBlock } from '@/components/ax/AxAnswerBlock'
 import { RitualProof } from '@/components/ritual-proof'
 import { RitualTimeline } from '@/components/ritual-timeline'
 import { LinkButton } from '@/components/ui'
@@ -106,6 +107,14 @@ export default function Page() {
               </ol>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* The facts an agent must read without JavaScript: what this is, who it is
+          for, what it costs as text. Rendered from ax/site.json by packages/ax. */}
+      <section className="border-b border-white/8 py-14" aria-label="Plain-language summary">
+        <div className="mx-auto max-w-[1200px] px-6 text-white/70 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_h3]:mt-4 [&_h3]:font-medium [&_h3]:text-white [&_table]:mt-4 [&_table]:w-full [&_th]:pb-2 [&_th]:pr-4 [&_th]:text-left [&_td]:pb-2 [&_td]:pr-4 [&_td]:align-top [&_p]:leading-7">
+          <AxAnswerBlock jsonLd={false} />
         </div>
       </section>
 
