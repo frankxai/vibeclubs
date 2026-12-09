@@ -54,6 +54,37 @@ const sitemapTrace = JSON.parse(
   fs.readFileSync(path.join(appOutput, 'sitemap.xml/route.js.nft.json'), 'utf8'),
 )
 
+// Structured data has to survive the render, not just exist in source. Every
+// JSON-LD block in the built home page must parse, and the entity types the
+// site claims must actually be emitted.
+const homeHtmlPath = path.join(appOutput, 'index.html')
+if (!fs.existsSync(homeHtmlPath)) {
+  fail('Built home page artifact is missing: apps/web/.next/server/app/index.html')
+}
+const homeHtml = fs.readFileSync(homeHtmlPath, 'utf8')
+const homePayloads = [
+  ...homeHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+].map((match) => {
+  try {
+    return JSON.parse(match[1])
+  } catch {
+    return fail('Built home page emits a JSON-LD block that is not valid JSON.')
+  }
+})
+if (homePayloads.length === 0) fail('Built home page emits no JSON-LD block.')
+
+const homeTypes = new Set()
+const homeNodes = typedNodes(homePayloads)
+for (const node of homeNodes) homeTypes.add(node['@type'])
+for (const type of ['Organization', 'WebSite', 'SoftwareApplication', 'Offer']) {
+  if (!homeTypes.has(type)) fail(`Built home page JSON-LD is missing schema type: ${type}`)
+}
+
+const organization = homeNodes.find((node) => node['@type'] === 'Organization')
+if (organization?.name !== 'Vibeclubs' || organization?.url !== 'https://vibeclubs.ai') {
+  fail('Built home page Organization does not carry the real name and url.')
+}
+
 if (!extensionHtml.includes('not released yet')) {
   fail('Built extension route is missing its release-boundary copy.')
 }
@@ -79,6 +110,18 @@ for (const slug of [
 console.log(
   `✓ built-truth audit passed — ${requiredArtifacts.length} route artifacts and 5 public clubs verified`,
 )
+
+function typedNodes(value, nodes = []) {
+  if (Array.isArray(value)) {
+    for (const entry of value) typedNodes(entry, nodes)
+    return nodes
+  }
+  if (value && typeof value === 'object') {
+    if (typeof value['@type'] === 'string') nodes.push(value)
+    for (const entry of Object.values(value)) typedNodes(entry, nodes)
+  }
+  return nodes
+}
 
 function readTree(directory) {
   return fs
