@@ -1,0 +1,16 @@
+---
+description: Read the repo contract before any change
+alwaysApply: true
+---
+
+Read `AGENTS.md` first, then `CLAUDE.md`. They are the contract for this repo.
+This file adds nothing normative; it only makes Cursor load that contract.
+
+- Work on `agent/<harness>/<scope>` and open a draft PR. Never push to `main`.
+- Use pnpm with the committed lockfile. Run the smallest relevant checks from
+  `AGENTS.md` § Commands, then the release checks for the behaviour you changed.
+- Keep the account-free `/start` host-pack flow working when hosted
+  configuration is absent.
+- Never expose secrets. Hosted APIs and optional AI stay behind their
+  activation gates.
+- Repo-local skills are indexed in `skills/README.md`.
