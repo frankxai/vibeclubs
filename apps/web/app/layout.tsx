@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Toaster } from '@/components/ui/toast'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { SITE_STRUCTURED_DATA, serializeJsonLd } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: {
@@ -48,6 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark">
       <body className="bg-[#0a0a0f] text-white antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_STRUCTURED_DATA) }}
+        />
         <TooltipProvider delayDuration={200} skipDelayDuration={300}>
           {children}
           <Toaster />
