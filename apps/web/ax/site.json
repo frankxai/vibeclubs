@@ -1,0 +1,75 @@
+{
+  "id": "vibeclubs",
+  "canonical": "https://vibeclubs.ai",
+  "name": "Vibeclubs",
+  "brand": "Tooling",
+  "category": "focus ritual software",
+  "status": "live",
+  "oneLiner": "A focused-work ritual for small crews: host anywhere, run a shared timer, mark what shipped, and keep a recap card.",
+  "audience": "small creative and engineering crews who ship together in sessions",
+  "entity": {
+    "legalName": "Starlight Intelligence Systems",
+    "founder": "Frank Riemer",
+    "location": "Amsterdam, NL",
+    "email": "frank@frankx.ai",
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frankxai"
+    ]
+  },
+  "pricing": {
+    "model": "free",
+    "note": "The ritual is free; there is no paid tier on the site."
+  },
+  "answer": {
+    "what": "Vibeclubs is a focused-work ritual for crews who make things. A host runs a shared timer, participants mark what actually shipped, and the session closes with a recap card that records it.",
+    "who": "Small crews, two to eight people, who already meet to build and want the session to end with a shipped artefact.",
+    "notFor": "Organisations needing project management, timesheets or billing.",
+    "start": [
+      "Open the site and start a session as host.",
+      "Share the session link with the crew.",
+      "Mark shipped items and export the recap card."
+    ],
+    "limits": [
+      "No accounts, no billing, no project management.",
+      "The recap card is the only persistent artefact."
+    ],
+    "setupTime": "One session, immediately.",
+    "requirements": [
+      "A browser"
+    ]
+  },
+  "surfaces": {
+    "docs": "/developers"
+  },
+  "agent": {
+    "mcp": null,
+    "cli": null,
+    "openapi": null,
+    "auth": "unsupported"
+  },
+  "links": [
+    {
+      "href": "/",
+      "title": "Vibeclubs",
+      "description": "The ritual, the timer and the recap card.",
+      "group": "Start"
+    },
+    {
+      "href": "/developers",
+      "title": "Developer source",
+      "description": "Open source and how the session state works.",
+      "group": "Docs"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Vibeclubs cost anything?",
+      "a": "No. There is no paid tier; the ritual is free to run."
+    },
+    {
+      "q": "What is a recap card?",
+      "a": "The artefact a session leaves behind: who was there, what was marked shipped, and the session length."
+    }
+  ]
+}
