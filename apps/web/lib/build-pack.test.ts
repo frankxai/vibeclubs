@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { BuildDraftSchema, DEFAULT_DRAFT, TRACKS, buildPack } from './build-pack'
+import {
+  BuildDraftSchema,
+  DEFAULT_DRAFT,
+  TRACKS,
+  buildPack,
+  buildSessionIcs,
+  buildSessionMarkdown,
+  getPackFilename,
+} from './build-pack'
 
 describe('host pack agenda', () => {
   it.each([60, 90, 120] as const)(
@@ -101,5 +109,54 @@ describe('host pack handoffs', () => {
     expect(markdown).not.toMatch(
       /\b(?:4 people attended|successfully deployed|published to the directory)\b/i,
     )
+  })
+})
+
+describe('host pack runsheet and .ics exports', () => {
+  it('sanitizes pack filenames and falls back when name has no ASCII letters/digits', () => {
+    expect(getPackFilename({ name: '  Ship Night #4!  ' }, 'host-pack', 'md')).toBe(
+      'ship-night-4-host-pack.md',
+    )
+    expect(getPackFilename({ name: '///' }, '', 'ics')).toBe('vibeclub.ics')
+  })
+
+  it('builds a timed Markdown runsheet matching the session duration', () => {
+    const md = buildSessionMarkdown({
+      ...DEFAULT_DRAFT,
+      name: 'Agent Build Block',
+      duration: 120,
+      crew: 6,
+      when: 'Friday 18:00 CET',
+    })
+    expect(md).toContain('# Agent Build Block — Host Runsheet')
+    expect(md).toContain('120 minutes')
+    expect(md).toContain('up to 6 people')
+    expect(md).toContain('Friday 18:00 CET')
+    expect(md).toContain('| 65–110 min | Make it hold up |')
+    expect(md).toContain('## Host Checklist')
+  })
+
+  it('emits an RFC 5545 compliant .ics calendar invite with CRLF, escaped characters, and exact duration', () => {
+    const start = new Date('2026-12-10T18:00:00Z')
+    const draft = {
+      ...DEFAULT_DRAFT,
+      name: 'Build, Review; Ship\\Fast',
+      outcome: 'Ship one working API; test edge cases, cleanly',
+      duration: 90 as const,
+      place: 'Google Meet' as const,
+    }
+    const ics = buildSessionIcs(draft, buildPack(draft), start)
+
+    expect(ics.endsWith('\r\n')).toBe(true)
+    const lines = ics.split('\r\n')
+    expect(lines).toContain('BEGIN:VCALENDAR')
+    expect(lines).toContain('VERSION:2.0')
+    expect(lines).toContain('BEGIN:VEVENT')
+    expect(lines).toContain('DTSTART:20261210T180000Z')
+    expect(lines).toContain('DTEND:20261210T193000Z')
+    expect(lines).toContain('SUMMARY:Build\\, Review\\; Ship\\\\Fast (Vibeclub · 90m)')
+    expect(lines).toContain('LOCATION:Google Meet')
+    expect(ics).toContain('UID:build-review-ship-fast-20261210T180000Z@vibeclubs.ai')
+    expect(ics).toContain('END:VCALENDAR')
   })
 })
