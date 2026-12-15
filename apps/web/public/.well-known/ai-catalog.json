@@ -1,0 +1,49 @@
+{
+  "schema": "https://agentready.org/spec/ai-catalog/v1",
+  "name": "Vibeclubs",
+  "canonical": "https://vibeclubs.ai",
+  "description": "A focused-work ritual for small crews: host anywhere, run a shared timer, mark what shipped, and keep a recap card.",
+  "owner": "Starlight Intelligence Systems",
+  "resources": [
+    {
+      "type": "text/html",
+      "rel": "homepage",
+      "href": "https://vibeclubs.ai/",
+      "title": "Vibeclubs",
+      "description": "A focused-work ritual for small crews: host anywhere, run a shared timer, mark what shipped, and keep a recap card."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://vibeclubs.ai/llms.txt",
+      "title": "Vibeclubs llms.txt",
+      "description": "Curated index of the pages an agent should read."
+    },
+    {
+      "type": "text/html",
+      "rel": "docs",
+      "href": "https://vibeclubs.ai/developers",
+      "title": "Vibeclubs documentation",
+      "description": "Vibeclubs is a focused-work ritual for crews who make things. A host runs a shared timer, participants mark what actually shipped, and the session closes with a recap card that records it."
+    },
+    {
+      "type": "application/json",
+      "rel": "structured-data",
+      "href": "https://vibeclubs.ai/",
+      "title": "schema.org JSON-LD",
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+    },
+    {
+      "type": "application/xml",
+      "rel": "sitemap",
+      "href": "https://vibeclubs.ai/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Every published page."
+    }
+  ],
+  "policies": {
+    "robots": "https://vibeclubs.ai/robots.txt",
+    "training": "allow",
+    "contact": "frank@frankx.ai"
+  }
+}

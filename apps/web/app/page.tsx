@@ -4,6 +4,21 @@ import { Nav } from '@/components/nav'
 import { RitualProof } from '@/components/ritual-proof'
 import { RitualTimeline } from '@/components/ritual-timeline'
 import { LinkButton } from '@/components/ui'
+import { AxAnswerBlock } from '@/components/ax/AxAnswerBlock'
+
+/** Agent-readable facts (AX-R1/AX-R2). Styling stays here; ax/answer.html is plain HTML. */
+const ANSWER_STYLE = [
+  'text-sm leading-7 text-white/62',
+  '[&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.02em] [&_h2]:text-white',
+  '[&_h3]:mt-6 [&_h3]:font-mono [&_h3]:text-[0.7rem] [&_h3]:uppercase [&_h3]:tracking-[0.18em] [&_h3]:text-amber-300',
+  '[&_p]:mt-3 [&_p]:max-w-2xl [&_strong]:font-semibold [&_strong]:text-white',
+  '[&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5',
+  '[&_ol]:mt-2 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5',
+  '[&_table]:mt-5 [&_table]:w-full [&_table]:max-w-2xl [&_table]:text-left',
+  '[&_caption]:pb-2 [&_caption]:text-left [&_caption]:font-mono [&_caption]:text-[0.7rem] [&_caption]:uppercase [&_caption]:tracking-[0.18em] [&_caption]:text-white/50',
+  '[&_thead]:border-b [&_thead]:border-white/10 [&_th]:py-2 [&_th]:pr-4 [&_th]:text-[0.7rem] [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-[0.14em] [&_th]:text-white',
+  '[&_tbody_tr]:border-b [&_tbody_tr]:border-white/8 [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top',
+].join(' ')
 
 export const metadata: Metadata = {
   title: 'Lock in with your crew. Ship the thing.',
@@ -106,6 +121,15 @@ export default function Page() {
               </ol>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="border-b border-white/8 py-16 md:py-20"
+        aria-label="The facts, for a person or an agent"
+      >
+        <div className="mx-auto max-w-[1200px] px-6">
+          <AxAnswerBlock className={ANSWER_STYLE} />
         </div>
       </section>
 
