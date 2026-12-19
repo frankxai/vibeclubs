@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Toaster } from '@/components/ui/toast'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { SITE_STRUCTURED_DATA, serializeJsonLd } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: {
@@ -48,9 +49,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark">
       <body className="bg-[#0a0a0f] text-white antialiased">
-      {/* Agent-facing discovery links, rendered from ax/site.json. */}
-      <link rel="alternate" type="text/plain" href="https://vibeclubs.ai/llms.txt" title="llms.txt" />
-      <link rel="ai-catalog" href="https://vibeclubs.ai/.well-known/ai-catalog.json" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_STRUCTURED_DATA) }}
+        />
+        {/* Agent-facing discovery links, rendered from ax/site.json. */}
+        <link rel="alternate" type="text/plain" href="https://vibeclubs.ai/llms.txt" title="llms.txt" />
+        <link rel="ai-catalog" href="https://vibeclubs.ai/.well-known/ai-catalog.json" />
         <TooltipProvider delayDuration={200} skipDelayDuration={300}>
           {children}
           <Toaster />
