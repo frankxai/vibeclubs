@@ -53,6 +53,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_STRUCTURED_DATA) }}
         />
+        {/* Agent-facing discovery links, rendered from ax/site.json. */}
+        <link rel="alternate" type="text/plain" href="https://vibeclubs.ai/llms.txt" title="llms.txt" />
+        <link rel="ai-catalog" href="https://vibeclubs.ai/.well-known/ai-catalog.json" />
         <TooltipProvider delayDuration={200} skipDelayDuration={300}>
           {children}
           <Toaster />
