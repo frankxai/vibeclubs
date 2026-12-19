@@ -4,6 +4,7 @@ import { Nav } from '@/components/nav'
 import { RitualProof } from '@/components/ritual-proof'
 import { RitualTimeline } from '@/components/ritual-timeline'
 import { LinkButton } from '@/components/ui'
+import { SOFTWARE_APPLICATION_SCHEMA, serializeJsonLd } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'Lock in with your crew. Ship the thing.',
@@ -20,24 +21,12 @@ const flow = [
   ['05', 'Recap', 'Keep a deterministic card. AI remains optional.'],
 ] as const
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Vibeclubs',
-  url: 'https://vibeclubs.ai',
-  applicationCategory: 'ProductivityApplication',
-  operatingSystem: 'Web, Chrome',
-  description: 'An open focused-work ritual with a shared timer, ship checkpoint, and recap card.',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  codeRepository: 'https://github.com/frankxai/vibeclubs',
-}
-
 export default function Page() {
   return (
     <main className="min-h-screen overflow-hidden">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(SOFTWARE_APPLICATION_SCHEMA) }}
       />
       <Nav />
 
