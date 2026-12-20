@@ -40,6 +40,9 @@ export function Footer() {
           <Link href="/terms" className="hover:text-white">
             terms
           </Link>
+          <Link href="/refund" className="hover:text-white ml-4">
+            refunds
+          </Link>
           <a
             href="mailto:frank@frankx.ai?subject=VibeClubs%20support"
             className="hover:text-white ml-4"
