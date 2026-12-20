@@ -19,7 +19,7 @@ test('refund page exposes metadata and the no-charge + 30-day policy', () => {
   expect(refundMetadata.title).toBe('Refund policy')
   const refund = read('app/refund/page.tsx')
   expect(refund).toContain('Nothing is charged today')
-  expect(refund).toContain('30-day no-questions refund')
+  expect(refund).toMatch(/30-day\s+no-questions refund/)
   expect(refund).toContain('Frank Riemer')
   expect(refund).toContain('Starlight Intelligence')
   expect(refund).toContain('https://www.frankx.ai/legal/imprint')
