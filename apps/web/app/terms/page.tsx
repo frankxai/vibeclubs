@@ -44,8 +44,7 @@ export default function Terms() {
               The hosted service is free during the open-core period and no payment method is
               collected. If a paid hosted plan opens, the offer page will state the price, billing
               period and refund terms before checkout. Paid plans will follow the 30-day
-              no-questions refund standard described in the{' '}
-              <a href="/refund">refund policy</a>.
+              no-questions refund standard described in the <a href="/refund">refund policy</a>.
             </p>
             <h2>Liability</h2>
             <p>
