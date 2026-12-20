@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/signin`, lastModified: now, priority: 0.3 },
     { url: `${SITE}/privacy`, lastModified: now, priority: 0.3 },
     { url: `${SITE}/terms`, lastModified: now, priority: 0.3 },
+    { url: `${SITE}/refund`, lastModified: now, priority: 0.3 },
   ]
 
   const playbookRoutes: MetadataRoute.Sitemap = PLAYBOOK.map((p) => ({

@@ -39,6 +39,13 @@ export default function Terms() {
               audio you have the right to use. Don&apos;t rebroadcast someone else&apos;s
               copyrighted music through Vibeclubs.
             </p>
+            <h2>Fees and refunds</h2>
+            <p>
+              The hosted service is free during the open-core period and no payment method is
+              collected. If a paid hosted plan opens, the offer page will state the price, billing
+              period and refund terms before checkout. Paid plans will follow the 30-day
+              no-questions refund standard described in the <a href="/refund">refund policy</a>.
+            </p>
             <h2>Liability</h2>
             <p>
               The hosted service is provided as available. You retain any mandatory consumer rights.
