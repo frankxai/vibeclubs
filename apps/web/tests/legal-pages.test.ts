@@ -1,8 +1,19 @@
 import { test, expect } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { metadata as refundMetadata } from '../app/refund/page'
 
-const read = (rel: string) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8')
+const here = path.dirname(fileURLToPath(import.meta.url))
+const webRoot = path.resolve(here, '..')
+const candidates = [webRoot, process.cwd(), path.join(process.cwd(), 'apps/web')]
+const read = (rel: string) => {
+  for (const root of candidates) {
+    const target = path.join(root, rel)
+    if (existsSync(target)) return readFileSync(target, 'utf8')
+  }
+  throw new Error(`file not found: ${rel}`)
+}
 
 test('refund page exposes metadata and the no-charge + 30-day policy', () => {
   expect(refundMetadata.title).toBe('Refund policy')
