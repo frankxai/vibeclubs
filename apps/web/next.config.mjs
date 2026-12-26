@@ -1,5 +1,10 @@
+import process from 'node:process'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // scripts/build-cloudflare.mjs sets CLOUDFLARE_BUILD; Vercel never does. There every page is rendered
+  // on request, and this keeps titles and descriptions in <head>, as in the prerendered pages.
+  ...(process.env.CLOUDFLARE_BUILD === '1' ? { htmlLimitedBots: /.*/ } : {}),
   reactStrictMode: true,
   typedRoutes: true,
   transpilePackages: [

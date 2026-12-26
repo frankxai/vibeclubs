@@ -35,3 +35,7 @@ coverage/
 # misc
 .cache/
 *.tsbuildinfo
+
+# Cloudflare build
+.vinext/
+.wrangler/
