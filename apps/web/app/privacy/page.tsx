@@ -5,6 +5,9 @@ import { Prose } from '@/components/patterns/prose'
 
 export const metadata = { title: 'Privacy' }
 
+// Set by vite.config.mts in the Cloudflare build only.
+const host = process.env.CLOUDFLARE_BUILD === '1' ? 'Cloudflare' : 'Vercel'
+
 export default function Privacy() {
   return (
     <main className="min-h-screen">
@@ -97,7 +100,7 @@ export default function Privacy() {
             </p>
             <h2>Processors</h2>
             <p>
-              Vercel hosts the site. Supabase and Anthropic are present in source but their public
+              {host} hosts the site. Supabase and Anthropic are present in source but their public
               account and recap paths stay closed until they have production receipts. The public
               build does not send requests to Suno.
             </p>

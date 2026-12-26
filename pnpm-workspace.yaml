@@ -7,6 +7,8 @@ overrides:
   form-data: 4.0.6
   msgpackr: 1.10.1
   vite: 6.4.3
+  # The Cloudflare build (vinext) needs Vite 8. Everything else keeps the pin above.
+  '@vibeclubs/web>vite': 8.4.6
   ws: 8.21.0
 
 allowBuilds:
@@ -17,6 +19,7 @@ allowBuilds:
   msgpackr-extract: true
   sharp: true
   unrs-resolver@1.12.2: true
+  workerd: true
 
 minimumReleaseAgeExclude:
   - '@next/env@16.4.1'
