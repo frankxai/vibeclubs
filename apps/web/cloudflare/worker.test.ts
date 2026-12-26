@@ -34,6 +34,31 @@ describe('Cloudflare Worker', () => {
     })
   })
 
+  it('puts the headers from next.config.mjs on the www redirect', async () => {
+    const answer = await get('https://www.vibeclubs.ai/start')
+    expect(answer.headers.get('x-frame-options')).toBe('DENY')
+    expect(answer.headers.get('x-content-type-options')).toBe('nosniff')
+    expect(answer.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin')
+  })
+
+  it('refuses writes to /robots.txt and /agents.md as next start does', async () => {
+    for (const path of ['/robots.txt', '/agents.md']) {
+      for (const method of ['POST', 'OPTIONS']) {
+        const request = new Request(`https://vibeclubs.ai${path}`, { method })
+        const answer = await worker.fetch(request, {}, {})
+        expect(answer.status).toBe(405)
+        expect(answer.headers.get('allow')).toBe('GET, HEAD')
+        expect(answer.headers.get('x-frame-options')).toBe('DENY')
+      }
+    }
+  })
+
+  it('shows Reveal sections to visitors who ask for reduced motion', () => {
+    const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
+    expect(read('../components/motion/reveal.tsx').match(/data-reveal=\{REVEAL\}/g)).toHaveLength(2)
+    expect(read('../app/layout.tsx')).toContain('[data-reveal]{opacity:1!important')
+  })
+
   it('passes everything else on, with every cookie, and adds the header Vercel adds', async () => {
     const answer = await get('https://vibeclubs.ai/start')
     expect(answer.status).toBe(201)

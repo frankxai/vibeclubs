@@ -57,6 +57,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Toaster />
         </TooltipProvider>
+        {process.env.CLOUDFLARE_BUILD === '1' && (
+          <style>{`@media (prefers-reduced-motion: reduce){[data-reveal]{opacity:1!important;transform:none!important}}`}</style>
+        )}
       </body>
     </html>
   )

@@ -7,6 +7,10 @@ type Direction = 'up' | 'down' | 'left' | 'right' | 'scale' | 'fade'
 
 const OFFSET = 24
 
+// Cloudflare build only, so Vercel's markup is unchanged. There the server renders the hidden style,
+// and with reduced motion nothing in the browser clears it; app/layout.tsx overrides it by this mark.
+const REVEAL = process.env.CLOUDFLARE_BUILD === '1' ? '' : undefined
+
 const directionVariants: Record<Direction, Variants> = {
   up: { hidden: { opacity: 0, y: OFFSET }, visible: { opacity: 1, y: 0 } },
   down: { hidden: { opacity: 0, y: -OFFSET }, visible: { opacity: 1, y: 0 } },
@@ -41,7 +45,7 @@ export function Reveal({
 
   if (prefersReduced) {
     return (
-      <div className={className} style={style}>
+      <div data-reveal={REVEAL} className={className} style={style}>
         {children as React.ReactNode}
       </div>
     )
@@ -58,11 +62,13 @@ export function Reveal({
       viewport?: { once?: boolean; amount?: number }
       transition?: { duration?: number; delay?: number; ease?: number[] }
       children?: React.ReactNode
+      'data-reveal'?: string
     }
   >
 
   return (
     <MotionDiv
+      data-reveal={REVEAL}
       className={className}
       style={style}
       variants={directionVariants[direction]}
